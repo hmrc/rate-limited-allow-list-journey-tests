@@ -1,23 +1,19 @@
-**This is the template README. Please update this with project specific content.**
-
 # rate-limited-allow-list-journey-tests
 
-<SERVICE_NAME> UI journey tests.
+rate-limted-allow-list journey tests.
 
-## Pre-requisites
-
-### Services
+## Services
 
 Start Mongo Docker container as follows:
 
 ```bash
-docker run --rm -d -p 27017:27017 --name mongo percona/percona-server-mongodb:6.0
+docker run --rm -d -p 27017:27017 --name mongo percona/percona-server-mongodb:7.0
 ```
 
-Start `<SERVICE_MANAGER_PROFILE>` services as follows:
+Start `RATE_LIMITED_ALLOW_LIST_ALL` services as follows:
 
 ```bash
-sm2 --start <SERVICE_MANAGER_PROFILE>
+sm2 --start RATE_LIMITED_ALLOW_LIST_ALL
 ```
 
 ## Tests
@@ -25,30 +21,10 @@ sm2 --start <SERVICE_MANAGER_PROFILE>
 Run tests as follows:
 
 * Argument `<browser>` must be `chrome`, `edge`, or `firefox`.
-* Argument `<environment>` must be `local`, `dev`, `qa` or `staging`.
+* Argument `<environment>` must be `local` or `qa`.
 
 ```bash
 sbt clean -Dbrowser="<browser>" -Denvironment="<environment>" test testReport
-```
-
-## Scalafmt
-
-Check all project files are formatted as expected as follows:
-
-```bash
-sbt scalafmtCheckAll scalafmtCheck
-```
-
-Format `*.sbt` and `project/*.scala` files as follows:
-
-```bash
-sbt scalafmtSbt
-```
-
-Format all project files as follows:
-
-```bash
-sbt scalafmtAll
 ```
 
 ## License
